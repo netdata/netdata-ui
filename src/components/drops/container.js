@@ -23,6 +23,7 @@ const Floating = styled(Flex)`
 
 const Bubble = styled(Flex)`
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 `
 
 const Container = ({

@@ -34,6 +34,14 @@ describe("DropContainer string children", () => {
   })
 })
 
+describe("DropContainer bubble", () => {
+  it("wraps long unbreakable tokens inside the bubble", () => {
+    renderText()
+
+    expect(screen.getByText("Refresh").parentElement).toHaveStyleRule("overflow-wrap", "anywhere")
+  })
+})
+
 describe("DropContainer arrow", () => {
   // Tooltips draw no arrow, but DropContainer keeps one for consumers that pass `align`.
   it.each([
