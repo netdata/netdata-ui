@@ -266,6 +266,11 @@ const rawColors = {
     blue900: "#607F8A",
     blue1000: "#708085",
   },
+  teal: {
+    teal20: "#021B19",
+    teal130: "#12B5A6",
+    teal190: "#DCF7F4",
+  },
   violet: {
     violet10: "#080407",
     violet20: "#10090E",

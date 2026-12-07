@@ -42,6 +42,7 @@ import bullet_two from "./assets/bullet_two.svg"
 import calendarFull from "./assets/calendar_full.svg"
 import calendarFullPress from "./assets/calendar_full_press.svg"
 import capacityPlanning from "./assets/insights/capacity_planning_colored.svg"
+import changeImpact from "./assets/insights/change_impact_colored.svg"
 import chart_added from "./assets/chart_added.svg"
 import chart_bars from "./assets/chart_bars.svg"
 import chart_circle from "./assets/chart_circle.svg"
@@ -534,6 +535,7 @@ export const iconsList = {
   calendarFull,
   calendarFullPress,
   capacityPlanning,
+  changeImpact,
   chart_added,
   chart_bars,
   chart_circle,
