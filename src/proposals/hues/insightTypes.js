@@ -10,6 +10,15 @@ import { getSizeBy } from "@/theme"
 // `glyph` is the closest single-colour kit icon, so a proposed colour can actually apply.
 const types = [
   {
+    key: "changeImpact",
+    group: "insights",
+    title: "Change Impact",
+    description: "Checks whether a deploy or other change made things better or worse.",
+    today: "changeImpact",
+    glyph: "line_chart",
+    hue: "insightsTeal",
+  },
+  {
     key: "anomalies",
     group: "insights",
     title: "Anomaly Analysis",

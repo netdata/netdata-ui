@@ -284,6 +284,8 @@ const appColors = {
   insightsRedSemi: rawColors.red.red190,
   insightsBlue: rawColors.blue.blue130,
   insightsBlueSemi: rawColors.blue.blue190,
+  insightsTeal: rawColors.teal.teal130,
+  insightsTealSemi: rawColors.teal.teal190,
 }
 
 export default {
