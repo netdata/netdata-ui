@@ -165,6 +165,7 @@ const OverflowTooltip = ({ containerRef, options = {} }) => {
       zIndex={zIndex}
       onEsc={close}
       noEvents
+      hideShadow
     >
       {renderContent ? (
         renderContent(active.content)
