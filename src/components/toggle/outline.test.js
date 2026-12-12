@@ -34,9 +34,9 @@ it.each([
 )
 
 it.each([
-  ["light", DefaultTheme],
-  ["dark", DarkTheme],
-])("uses the outline palette in the %s theme", (_, theme) => {
+  ["light", DefaultTheme, "#58615B"],
+  ["dark", DarkTheme, "#9AA39D"],
+])("uses the outline palette in the %s theme", (_, theme, fill) => {
   const { rerender } = renderWithProviders(<OutlineToggle />, { theme })
   const track = screen.getByRole("switch").nextElementSibling
   expect(track).toHaveStyleRule("background", "rgba(255,255,255,0.0)")
@@ -46,17 +46,17 @@ it.each([
   })
   rerender(<OutlineToggle checked />)
   const onTrack = screen.getByRole("switch").nextElementSibling
-  expect(onTrack).toHaveStyleRule("background", theme.colors.text)
-  expect(onTrack).toHaveStyleRule("border-color", theme.colors.text)
+  expect(onTrack).toHaveStyleRule("background", fill)
+  expect(onTrack).toHaveStyleRule("border-color", fill)
   expect(onTrack).toHaveStyleRule("background-color", theme.colors.buttonNeutralText, {
     modifier: ":after",
   })
 })
 
 it.each([
-  ["light", DefaultTheme],
-  ["dark", DarkTheme],
-])("darkens the outline edge on hover in the %s theme", (_, theme) => {
+  ["light", DefaultTheme, "#58615B"],
+  ["dark", DarkTheme, "#9AA39D"],
+])("darkens the outline edge on hover in the %s theme", (_, theme, fill) => {
   const hover = {
     modifier: css`
       ${StyledLabel}:hover &
@@ -70,8 +70,8 @@ it.each([
   )
   rerender(<OutlineToggle checked />)
   const onTrack = screen.getByRole("switch").nextElementSibling
-  expect(onTrack).toHaveStyleRule("border-color", theme.colors.text, hover)
-  expect(onTrack).toHaveStyleRule("background", theme.colors.text, hover)
+  expect(onTrack).toHaveStyleRule("border-color", fill, hover)
+  expect(onTrack).toHaveStyleRule("background", fill, hover)
 })
 
 it("opts into Enter activation once without submitting its form", async () => {
