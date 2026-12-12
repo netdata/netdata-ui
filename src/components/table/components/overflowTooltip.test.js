@@ -223,3 +223,26 @@ it("removes a visible tooltip when its target disconnects without a controller r
   act(() => jest.advanceTimersByTime(100))
   expect(queryByText("Complete value")).not.toBeInTheDocument()
 })
+
+it("leaves the shadow to the tooltip bubble instead of boxing it", () => {
+  const { getByTestId } = renderWithProviders(<Fixture />)
+  const target = getByTestId("target")
+
+  setDimensions(target)
+  fireEvent.mouseOver(target)
+
+  expect(getByTestId("drop")).not.toHaveStyleRule("box-shadow", expect.anything())
+})
+
+it("draws its text in the same bubble as the regular tooltip", () => {
+  const { getByTestId, getByText } = renderWithProviders(
+    <Fixture options={{ renderContent: undefined }} />
+  )
+  const target = getByTestId("target")
+
+  setDimensions(target)
+  fireEvent.mouseOver(target)
+
+  expect(getByText("Complete value")).toHaveStyleRule("font-size", "13px")
+  expect(getByText("Complete value")).toHaveStyleRule("line-height", "18px")
+})

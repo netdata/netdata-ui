@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Drop from "@/components/drops/drop"
-import Container from "@/components/drops/container"
+import TooltipBubble from "@/components/drops/tooltip/bubble"
 import dropAlignMap from "@/components/drops/mixins/dropAlignMap"
 
 export const overflowTooltipAttribute = "data-overflow-tooltip"
@@ -165,11 +165,12 @@ const OverflowTooltip = ({ containerRef, options = {} }) => {
       zIndex={zIndex}
       onEsc={close}
       noEvents
+      hideShadow
     >
       {renderContent ? (
         renderContent(active.content)
       ) : (
-        <Container align={align}>{active.content}</Container>
+        <TooltipBubble align={align} content={active.content} />
       )}
     </Drop>
   )
