@@ -117,12 +117,12 @@ export const StyledToggle = styled.div`
   ${({ variant, checked, disabled }) =>
     variant === "outline" &&
     css`
-      background: ${checked ? getColor("text") : getColor(["transparent", "full"])};
+      background: ${checked ? getColor("toggleOutlineFill") : getColor(["transparent", "full"])};
       opacity: ${disabled ? 0.4 : 1};
       cursor: ${disabled ? "not-allowed" : "pointer"};
       pointer-events: auto;
       border-width: ${getSizeBy(0.1875)};
-      border-color: ${getColor(checked ? "text" : "controlBorder")};
+      border-color: ${getColor(checked ? "toggleOutlineFill" : "controlBorder")};
       border-radius: ${getSizeBy(12.5)};
 
       ${HiddenToggleInput}:focus-visible + & {
@@ -137,11 +137,11 @@ export const StyledToggle = styled.div`
         !disabled &&
         css`
           ${StyledLabel}:hover & {
-            border-color: ${getColor(checked ? "text" : "inputBorderHover")};
+            border-color: ${getColor(checked ? "toggleOutlineFill" : "inputBorderHover")};
             ${
               checked &&
               css`
-                background: ${getColor("text")};
+                background: ${getColor("toggleOutlineFill")};
               `
             }
           }
