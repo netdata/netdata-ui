@@ -41,9 +41,10 @@ export const ContolledToggle = () => {
 `"compact"` is 26×16 with a 9px knob. All dimensions use the theme size unit.
 
 `variant="outline"` draws a transparent off track with a 1.5px border. It uses
-`controlBorder` for the off border and knob, `text` for the checked track,
-`buttonNeutralText` for its checked knob, `inputBorderHover` for off hover, and `segmentedFocus`
-for keyboard focus. Disabled outline switches dim the track while their labels stay legible.
+`controlBorder` for the off border and knob, `toggleOutlineFill` for the checked track and border,
+`buttonNeutralText` for the checked knob, `inputBorderHover` for off hover, and `segmentedFocus`
+for keyboard focus. Custom themes can omit `toggleOutlineFill` to use their `text` color for the
+checked track and border. Disabled outline switches dim the track while their labels stay legible.
 The default variant retains its existing palette.
 
 `activateOnEnter` defaults to false, preserving native checkbox keyboard behavior. Set it to

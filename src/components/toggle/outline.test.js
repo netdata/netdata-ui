@@ -9,6 +9,12 @@ const OutlineToggle = props => (
   <Toggle variant="outline" size="small" checked={false} onChange={() => {}} {...props} />
 )
 
+const hover = {
+  modifier: css`
+    ${StyledLabel}:hover &
+  `,
+}
+
 it.each([
   ["small", "34px", "20px", "13px", "2px", "14px"],
   ["compact", "26px", "16px", "9px", "2px", "10px"],
@@ -57,11 +63,6 @@ it.each([
   ["light", DefaultTheme, "#58615B"],
   ["dark", DarkTheme, "#9AA39D"],
 ])("darkens the outline edge on hover in the %s theme", (_, theme, fill) => {
-  const hover = {
-    modifier: css`
-      ${StyledLabel}:hover &
-    `,
-  }
   const { rerender } = renderWithProviders(<OutlineToggle />, { theme })
   expect(screen.getByRole("switch").nextElementSibling).toHaveStyleRule(
     "border-color",
@@ -72,6 +73,18 @@ it.each([
   const onTrack = screen.getByRole("switch").nextElementSibling
   expect(onTrack).toHaveStyleRule("border-color", fill, hover)
   expect(onTrack).toHaveStyleRule("background", fill, hover)
+})
+
+it("uses the custom theme text color when the outline fill token is missing", () => {
+  const colors = { ...DefaultTheme.colors, text: "#334455" }
+  delete colors.toggleOutlineFill
+  renderWithProviders(<OutlineToggle checked />, { theme: { ...DefaultTheme, colors } })
+
+  const track = screen.getByRole("switch").nextElementSibling
+  expect(track).toHaveStyleRule("background", "#334455")
+  expect(track).toHaveStyleRule("border-color", "#334455")
+  expect(track).toHaveStyleRule("background", "#334455", hover)
+  expect(track).toHaveStyleRule("border-color", "#334455", hover)
 })
 
 it("opts into Enter activation once without submitting its form", async () => {

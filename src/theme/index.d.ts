@@ -32,6 +32,7 @@ export type AppColorsT = {
   controlText: string
   controlHoverText: string
   controlPressedText: string
+  toggleOutlineFill?: string
   buttonNeutralFill: string
   buttonNeutralFillHover: string
   buttonNeutralFillPressed: string

@@ -49,6 +49,8 @@ const getTrackFill = ({ checked, colored, checkedColor }) => {
   return getColor((colored && checkedColor) || "primary")
 }
 
+const getOutlineFill = props => props.theme?.colors?.toggleOutlineFill ?? getColor("text")(props)
+
 const getKnobColor = ({ colored, checked, uncheckedColor, defaultColor }) => {
   if (checked) return getColor("bright")
   // iconColor keeps the light knob dark slate and stays grey in dark, where controlFocused is pure white.
@@ -117,12 +119,12 @@ export const StyledToggle = styled.div`
   ${({ variant, checked, disabled }) =>
     variant === "outline" &&
     css`
-      background: ${checked ? getColor("toggleOutlineFill") : getColor(["transparent", "full"])};
+      background: ${checked ? getOutlineFill : getColor(["transparent", "full"])};
       opacity: ${disabled ? 0.4 : 1};
       cursor: ${disabled ? "not-allowed" : "pointer"};
       pointer-events: auto;
       border-width: ${getSizeBy(0.1875)};
-      border-color: ${getColor(checked ? "toggleOutlineFill" : "controlBorder")};
+      border-color: ${checked ? getOutlineFill : getColor("controlBorder")};
       border-radius: ${getSizeBy(12.5)};
 
       ${HiddenToggleInput}:focus-visible + & {
@@ -137,11 +139,11 @@ export const StyledToggle = styled.div`
         !disabled &&
         css`
           ${StyledLabel}:hover & {
-            border-color: ${getColor(checked ? "toggleOutlineFill" : "inputBorderHover")};
+            border-color: ${checked ? getOutlineFill : getColor("inputBorderHover")};
             ${
               checked &&
               css`
-                background: ${getColor("toggleOutlineFill")};
+                background: ${getOutlineFill};
               `
             }
           }
