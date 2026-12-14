@@ -176,6 +176,7 @@ const appColors = {
   // Input colors
   // Resting edge for fields: 3:1 against the page so the field is findable without hover.
   controlBorder: rawColors.neutral.grey120,
+  toggleOutlineFill: rawColors.neutral.grey140,
   textInfo: rawColors.blue.blue150,
   inputBg: "#222B25",
   inputBorder: "#98A69D",
