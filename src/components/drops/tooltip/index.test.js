@@ -126,6 +126,17 @@ describe("tooltip surface", () => {
     expect(getByText("custom note")).toHaveStyleRule("color", theme.colors.tooltipText)
   })
 
+  it.each([
+    ["light", DefaultTheme],
+    ["dark", DarkTheme],
+  ])("keeps bare text inside custom node content readable in %s", (_, theme) => {
+    const { getByText } = openTooltip({ content: <span>bare text</span> }, { theme })
+    const bubble = getByText("bare text").parentNode
+
+    expect(bubble).toHaveStyleRule("color", theme.colors.tooltipText)
+    expect(bubble).toHaveStyleRule("font-size", "13px")
+  })
+
   it("leaves plain content on its own surface colours", () => {
     const { getByText } = openTooltip({ plain: true, content: <Text>plain body</Text> })
     expect(getByText("plain body")).toHaveStyleRule("color", DefaultTheme.colors.text)
