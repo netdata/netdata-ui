@@ -113,6 +113,24 @@ describe("Select", () => {
       expect(style(menu).border).toBe(`1px solid ${rgb(DefaultTheme.colors.border)}`)
     })
 
+    it("is at least as wide as the control and grows to its widest option up to 320px", async () => {
+      setup()
+      await openMenu()
+      const menu = screen.getByTestId("selMenu")
+      expect(style(menu).minWidth).toBe("100%")
+      expect(style(menu).width).toBe("max-content")
+      expect(style(menu).maxWidth).toBe("320px")
+    })
+
+    it("lays out options in flow so their labels size the menu", async () => {
+      setup()
+      await openMenu()
+      const row = screen.getAllByTestId("selOption")[0].closest("[data-index]")
+      expect(style(row).position).not.toBe("absolute")
+      expect(style(row.parentElement).display).toBe("grid")
+      expect(style(row.parentElement).gridTemplateColumns.replace(/\s/g, "")).toBe("minmax(0,1fr)")
+    })
+
     it("uses the dark dropdown surface in dark mode", async () => {
       setup({}, { theme: DarkTheme })
       await openMenu()

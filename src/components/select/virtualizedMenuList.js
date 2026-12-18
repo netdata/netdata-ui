@@ -70,11 +70,16 @@ const GroupHeading = ({ group }) => {
 
 const groupGap = ({ theme }) => `${theme.constants.SIZE_SUB_UNIT * 2}px`
 
+// Rows share one grid cell instead of being absolute, so the widest one still sizes the menu.
+const Rows = styled(Box)`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: max-content;
+  align-items: start;
+`
+
 const Row = styled(Box)`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  grid-area: 1 / 1;
   ${({ heading }) =>
     heading &&
     css`
@@ -164,7 +169,7 @@ const VirtualizedMenuList = ({ MenuList, children, innerRef, innerProps, ...prop
         </PinnedSlot>
       ) : null}
       <Box padding={[0, inset]}>
-        <Box position="relative" height={`${virtualizer.getTotalSize()}px`}>
+        <Rows height={`${virtualizer.getTotalSize()}px`}>
           {virtualizer.getVirtualItems().map(item => {
             const row = rows[item.index]
             return (
@@ -180,7 +185,7 @@ const VirtualizedMenuList = ({ MenuList, children, innerRef, innerProps, ...prop
               </Row>
             )
           })}
-        </Box>
+        </Rows>
       </Box>
     </MenuList>
   )
